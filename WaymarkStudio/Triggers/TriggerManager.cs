@@ -88,13 +88,16 @@ internal class TriggerManager
     CircleTrigger? lastTrigger = null;
     public void Update()
     {
+        if (!Plugin.WaymarkManager.IsSafeToPlaceWaymarks())
+            return;
+
         foreach ((var trigger, var preset) in ActiveTriggers)
         {
             if (trigger.Contains(Plugin.ObjectTable.LocalPlayer))
             {
                 if (lastTrigger != trigger)
                 {
-                    // Plugin.Chat.Print($"Place trigger {trigger.Name}");
+                    // Plugin.Chat.Print($"{trigger.Name} placed {preset.Name}");
                     Plugin.WaymarkManager.PlacePreset(preset);
                 }
                 lastTrigger = trigger;
