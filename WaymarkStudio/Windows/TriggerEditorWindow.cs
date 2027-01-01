@@ -25,6 +25,8 @@ internal class TriggerEditorWindow : Window
         AllowPinning = false;
     }
 
+    internal bool IsEditing(CircleTrigger trigger) => IsOpen && originalTrigger == trigger;
+
     public void Open(Vector2 parentPosition, Vector2 parentSize, CircleTrigger? trigger = null)
     {
         IsOpen = true;

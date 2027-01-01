@@ -488,8 +488,7 @@ internal class StudioWindow : BaseWindow
             {
                 foreach ((var index, var trigger, var preset) in triggers)
                 {
-                    trigger.Draw();
-
+                    var hovered = false;
                     var name = trigger.Name;
                     if (MyGui.NextRow(index, name))
                     {
@@ -539,7 +538,8 @@ internal class StudioWindow : BaseWindow
                             ImGui.EndPopup();
                         }
 
-                        if (ImGui.IsItemHovered())
+                        hovered = ImGui.IsItemHovered();
+                        if (hovered)
                             MyGui.DisplayTooltip(() =>
                             {
                                 if (preset != null)
@@ -555,6 +555,9 @@ internal class StudioWindow : BaseWindow
 
                         MyGui.EndRow();
                     }
+                    // The editor draws its own (highlighted) copy of the trigger being edited.
+                    if (!Plugin.TriggerEditorWindow.IsEditing(trigger))
+                        trigger.Draw(highlight: hovered);
                     if (MyGui.OnRename(out string newName))
                     {
                         trigger.Name = newName;

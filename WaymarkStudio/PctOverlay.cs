@@ -28,7 +28,7 @@ internal class PctOverlay
 
     public PctOverlay()
     {
-        PctService.Initialize(Plugin.Interface, new PctOptions() { EnableKtkOutput = true });
+        PctService.Initialize(Plugin.Interface);
         Plugin.Interface.UiBuilder.Draw += OnUpdate;
     }
 
